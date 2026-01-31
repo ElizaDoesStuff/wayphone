@@ -1,0 +1,27 @@
+Classes
+
+	wp_socket
+		-- members --
+		const char* path
+		int         fd
+
+		-- methods --
+		void        write( void* )
+		void*       read()
+
+	wp_server
+		-- methods --
+		void        push( wp_message )
+		wp_request  pull()
+	
+	wp_client
+		-- methods --
+		void        push( wp_message )
+		wp_event    pull()
+
+	wp_message
+		-- members --
+		unsigned int object
+		unsigned int size;
+		unsigned int opcode;
+		void* data;
